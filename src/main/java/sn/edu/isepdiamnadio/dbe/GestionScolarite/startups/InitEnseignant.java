@@ -9,28 +9,30 @@ import sn.edu.isepdiamnadio.dbe.GestionScolarite.repositories.EnseignantReposito
 @Component
 public class InitEnseignant implements CommandLineRunner {
     @Autowired
-    private EnseignantRepository enseignantRepository;
+    private EnseignantRepository enseignantRepository;    
 
     @Override
     public void run(String... args) throws Exception {
         System.out.println("######## Initialisation des enseignants");
 
-        Enseignant enseignant = new Enseignant();
-        enseignant.setPrenom("Abdoulaye");
-        enseignant.setNom("Mbaye");
-        enseignantRepository.save(enseignant);
+        // Vérifier si la base de données est déjà initialisée
+        if (enseignantRepository.count() > 0) {
+            System.out.println("Base de données déjà initialisée avec des enseignants");
+            return;
+        }
 
-        Enseignant enseignant2 = new Enseignant();
-        enseignant2.setPrenom("Birane");
-        enseignant2.setNom("Koundoul");
-        //apprenant.setId(2);
+        Enseignant enseignant1 = new Enseignant("Mbaye", "Abdoulaye", "Mathématiques, Physique");
+        enseignantRepository.save(enseignant1);
+
+        Enseignant enseignant2 = new Enseignant("Koundoul", "Birane", "Informatique, Programmation");
         enseignantRepository.save(enseignant2);
 
-        Enseignant enseignant3 = new Enseignant();
-        enseignant3.setPrenom("ALamine");
-        enseignant3.setNom("Ndiaye");
-        //apprenant.setId(3);
+        Enseignant enseignant3 = new Enseignant("Ndiaye", "Alamine", "Anglais, Communication");
         enseignantRepository.save(enseignant3);
 
+        Enseignant enseignant4 = new Enseignant("Diop", "Fatou", "Gestion, Marketing");
+        enseignantRepository.save(enseignant4);
+
+        System.out.println("######## " + enseignantRepository.count() + " enseignants initialisés");
     }
 }

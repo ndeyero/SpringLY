@@ -12,27 +12,34 @@ import java.util.Optional;
 public class ApprenantService {
     @Autowired
     private ApprenantRepository apprenantRepository;
+    
     public List<Apprenant> findAll(){
         return  apprenantRepository.findAll();
     }
+    
     public Apprenant findById(int id){
-
         Optional<Apprenant> resultat = apprenantRepository.findById(id);
-
         if (resultat.isPresent()){
             return resultat.get();
         }
         else {
-            return apprenantRepository.findById(id).get();
+            throw new RuntimeException("Apprenant avec l'id " + id + " non trouvé");
         }
     }
+    
     public void save(Apprenant apprenant){
         apprenantRepository.save(apprenant);
     }
 
     public void deleteApprenantById(int id){
         apprenantRepository.deleteById(id);
-
     }
-
+    
+    public Apprenant updateApprenant(int id, Apprenant apprenantDetails) {
+        Apprenant apprenant = findById(id);
+        apprenant.setNom(apprenantDetails.getNom());
+        apprenant.setPrenom(apprenantDetails.getPrenom());
+        apprenant.setPromo(apprenantDetails.getPromo());
+        return apprenantRepository.save(apprenant);
+    }
 }

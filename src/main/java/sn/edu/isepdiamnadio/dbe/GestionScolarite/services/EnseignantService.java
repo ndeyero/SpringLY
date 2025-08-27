@@ -18,13 +18,11 @@ public class EnseignantService {
     }
 
     public Enseignant findById(int id) {
-
         Optional<Enseignant> resultat = enseignantRepository.findById(id);
-
         if (resultat.isPresent()) {
             return resultat.get();
         } else {
-            return enseignantRepository.findById(id).get();
+            throw new RuntimeException("Enseignant avec l'id " + id + " non trouvé");
         }
     }
 
@@ -34,6 +32,13 @@ public class EnseignantService {
 
     public void deleteEnseignantById(int id) {
         enseignantRepository.deleteById(id);
-
+    }
+    
+    public Enseignant updateEnseignant(int id, Enseignant enseignantDetails) {
+        Enseignant enseignant = findById(id);
+        enseignant.setNom(enseignantDetails.getNom());
+        enseignant.setPrenom(enseignantDetails.getPrenom());
+        enseignant.setMatieres(enseignantDetails.getMatieres());
+        return enseignantRepository.save(enseignant);
     }
 }

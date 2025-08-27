@@ -4,20 +4,26 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import org.springframework.boot.autoconfigure.web.WebProperties;
 
 @Entity
-
 public class Enseignant {
     @Id
-    @GeneratedValue(strategy = GenerationType
-            .IDENTITY)
-
-    private  Integer id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
     private String nom;
-    private  String prenom;
+    private String prenom;
     private String matieres;
 
+    // Constructeurs
+    public Enseignant() {}
+
+    public Enseignant(String nom, String prenom, String matieres) {
+        this.nom = nom;
+        this.prenom = prenom;
+        this.matieres = matieres;
+    }
+
+    // Getters et Setters
     public String getMatieres() {
         return matieres;
     }
@@ -48,13 +54,5 @@ public class Enseignant {
 
     public void setPrenom(String prenom) {
         this.prenom = prenom;
-    }
-
-    public Enseignant(String prenom) {
-        this.prenom = prenom;
-    }
-
-    public Enseignant() {
-
     }
 }

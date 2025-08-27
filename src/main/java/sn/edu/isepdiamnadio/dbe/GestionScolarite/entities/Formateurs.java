@@ -1,21 +1,27 @@
 package sn.edu.isepdiamnadio.dbe.GestionScolarite.entities;
 
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
-
 public class Formateurs {
     @Id
-    @GeneratedValue(strategy = GenerationType
-            .IDENTITY)
-    private  Integer id;
-    private  String nom;
-    private  String prenom;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+    private String nom;
+    private String prenom;
 
+    // Constructeurs
+    public Formateurs() {}
+
+    public Formateurs(String nom, String prenom) {
+        this.nom = nom;
+        this.prenom = prenom;
+    }
+
+    // Getters et Setters
     public Integer getId() {
         return id;
     }

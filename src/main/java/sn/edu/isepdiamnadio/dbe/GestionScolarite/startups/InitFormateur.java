@@ -3,9 +3,7 @@ package sn.edu.isepdiamnadio.dbe.GestionScolarite.startups;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
-import sn.edu.isepdiamnadio.dbe.GestionScolarite.entities.Apprenant;
 import sn.edu.isepdiamnadio.dbe.GestionScolarite.entities.Formateurs;
-import sn.edu.isepdiamnadio.dbe.GestionScolarite.repositories.ApprenantRepository;
 import sn.edu.isepdiamnadio.dbe.GestionScolarite.repositories.FormateurRepository;
 
 @Component
@@ -17,22 +15,24 @@ public class InitFormateur implements CommandLineRunner {
     public void run(String... args) throws Exception {
         System.out.println("######## Initialisation des formateurs");
 
-        Formateurs formateurs = new Formateurs();
-        formateurs.setPrenom("Assane");
-        formateurs.setNom("Fam");
-        formateurRepository.save(formateurs);
+        // Vérifier si la base de données est déjà initialisée
+        if (formateurRepository.count() > 0) {
+            System.out.println("Base de données déjà initialisée avec des formateurs");
+            return;
+        }
 
-        Formateurs formateurs2 = new Formateurs();
-        formateurs2.setPrenom("Alamine");
-        formateurs2.setNom("Mbengue");
-        //apprenant.setId(2);
-        formateurRepository.save(formateurs2);
+        Formateurs formateur1 = new Formateurs("Fam", "Assane");
+        formateurRepository.save(formateur1);
 
-        Formateurs formateurs3 = new Formateurs();
-        formateurs3.setPrenom("Mouhamed");
-        formateurs3.setNom("Der");
-        //apprenant.setId(3);
-        formateurRepository.save(formateurs3);
+        Formateurs formateur2 = new Formateurs("Mbengue", "Alamine");
+        formateurRepository.save(formateur2);
 
+        Formateurs formateur3 = new Formateurs("Der", "Mouhamed");
+        formateurRepository.save(formateur3);
+
+        Formateurs formateur4 = new Formateurs("Sall", "Aissatou");
+        formateurRepository.save(formateur4);
+
+        System.out.println("######## " + formateurRepository.count() + " formateurs initialisés");
     }
 }

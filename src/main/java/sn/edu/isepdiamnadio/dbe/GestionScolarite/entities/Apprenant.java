@@ -8,16 +8,25 @@ import jakarta.persistence.Id;
 @Entity
 public class Apprenant {
     @Id
-    @GeneratedValue(strategy = GenerationType
-            .IDENTITY)
-    private  Integer id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
     private String nom;
-    private  String prenom;
+    private String prenom;
     private Integer promo;
     private  String image;
 
 
 
+    // Constructeurs
+    public Apprenant() {}
+    
+    public Apprenant(String nom, String prenom, Integer promo) {
+        this.nom = nom;
+        this.prenom = prenom;
+        this.promo = promo;
+    }
+
+    // Getters et Setters
     public Integer getPromo() {
         return promo;
     }
@@ -27,10 +36,6 @@ public class Apprenant {
     }
 
     public String getPrenom() {
-        return prenom;
-    }
-
-    public String getPrenom(String aliou) {
         return prenom;
     }
 
@@ -53,6 +58,7 @@ public class Apprenant {
     public void setId(Integer id) {
         this.id = id;
     }
+<<<<<<< HEAD
     public String getImage() {
         return image;
     }
@@ -61,4 +67,6 @@ public class Apprenant {
         this.image = image;
     }
 
+=======
+>>>>>>> e849848 (Spring)
 }
